@@ -1,0 +1,82 @@
+/* Global Reset and Setup */
+body {
+    margin: 0;
+    overflow-x: hidden; /* Prevents horizontal scroll during animation */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #111;
+    color: #eee;
+}
+
+/* Container for the 3D scene - fixed to viewport (The Animated Background) */
+#three-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1; /* Background layer */
+}
+
+/* Content overlay - sits on top of the 3D scene */
+#content {
+    position: relative;
+    z-index: 10; /* Ensures content is visible over the 3D scene */
+    padding: 150px 5%;
+    /* CRITICAL: This height creates the scrollable space needed for ScrollTrigger */
+    min-height: 300vh; 
+}
+
+/* Styling for the text blocks */
+.section {
+    height: 80vh; /* Each section takes up significant scroll space */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 10%;
+}
+.section h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #FF6347; /* Accent color - vibrant orange-red */
+    line-height: 1.1;
+}
+.section p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    line-height: 1.5;
+}
+.section button {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: #FF6347;
+    color: white;
+    border: none;
+    border-radius: 8px; /* Slightly softer corners */
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 99, 71, 0.4);
+}
+.section button:hover {
+    background-color: #e0553a;
+    transform: translateY(-2px); /* Subtle lift on hover */
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 768px) {
+    .section {
+        height: 70vh; /* Reduce height on mobile */
+        padding: 0 5%;
+    }
+    .section h1 {
+        font-size: 2.5rem;
+    }
+    .section p {
+        font-size: 1.2rem;
+    }
+    .section button {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
