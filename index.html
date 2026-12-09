@@ -3,196 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Custom 3D Signage Showcase | [Your Company Name]</title>
+    <title>Precision Signage Manufacturing | Custom Sign Boards for Your Business</title>
     
-    <!-- 1. Import Three.js and dependencies from CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- 2. Import GSAP for Scroll-linking -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Font Import (Professional, clean, industry standard) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
 
     <style>
-        /* Global Reset and Setup */
-        body {
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #004d99; /* Deep professional blue */
+            --accent-color: #ff9900; /* Warm, noticeable orange/gold for CTAs */
+            --text-dark: #333;
+            --text-light: #f4f4f9;
+            --bg-light: #f9f9f9;
+            --bg-dark: #1a1a2e; /* Dark navy/purple for modern contrast */
+        }
+
+        * {
             margin: 0;
-            overflow-x: hidden; /* Prevents horizontal scroll during animation */
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #111;
-            color: #eee;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        /* Container for the 3D scene - fixed to viewport (The Animated Background) */
-        #three-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 1; /* Background layer */
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
         }
-
-        /* Content overlay - sits on top of the 3D scene */
-        #content {
-            position: relative;
-            z-index: 10; /* Ensures content is visible over the 3D scene */
-            padding: 150px 5%;
-            /* CRITICAL: This height creates the scrollable space needed for ScrollTrigger */
-            min-height: 300vh; 
+        
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-
-        /* Styling for the text blocks */
-        .section {
-            height: 80vh; /* Each section takes up significant scroll space */
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.2s;
             text-align: center;
-            padding: 0 10%;
+            border: none;
+            cursor: pointer;
         }
-        .section h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            color: #FF6347; /* Accent color */
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #1a1a2e; /* Dark text on bright CTA */
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.4);
         }
-        .section p {
+        .btn-primary:hover {
+            background-color: #e08500;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            background: var(--bg-light);
+            padding: 150px 0;
+            text-align: center;
+        }
+        #hero h1 {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+        #hero p {
             font-size: 1.5rem;
             max-width: 800px;
-            margin: 0 auto 40px;
+            margin: 0 auto 30px;
         }
-        .section button {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            cursor: pointer;
-            background-color: #FF6347;
+
+        /* --- Services Section --- */
+        #services {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* --- Process Section --- */
+        #process {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 100px 0;
+        }
+        .process-timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            border-left: 3px solid var(--accent-color);
+            position: relative;
+        }
+        .step h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        .step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #444;
+        }
+
+        /* --- Portfolio Section --- */
+        #portfolio {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        .portfolio-item img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- CTA Footer --- */
+        #cta-footer {
+            background-color: var(--primary-color);
             color: white;
-            border: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
+            padding: 80px 0;
+            text-align: center;
         }
-        .section button:hover {
-            background-color: #e0553a;
+        #cta-footer h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        #cta-footer p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+            background-color: #111;
+        }
+
+        /* --- Media Queries for Mobile --- */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+            #hero h1 {
+                font-size: 3rem;
+            }
+            .section {
+                height: 60vh;
+                padding: 0 5%;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-timeline {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .step:not(:last-child)::after {
+                content: none; /* Remove horizontal arrow on mobile */
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 3D Container: Fixed in the background -->
-    <div id="three-container"></div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">PRECISION SIGN</div>
+        <div>
+            <a href="#services" class="btn btn-secondary">Services</a>
+            <a href="#portfolio" class="btn btn-secondary" style="margin-left: 10px;">Portfolio</a>
+            <a href="#cta-footer" class="btn btn-primary" style="margin-left: 10px;">Get a Quote</a>
+        </div>
+    </nav>
 
-    <!-- 2D Content Overlay: Scrollable content on top -->
-    <div id="content">
-        
-        <!-- Section 1: Introduction -->
-        <div class="section">
-            <div>
-                <h1>Precision Signage. Real Impact.</h1>
-                <p>We transform your brand vision into stunning, high-quality 3D sign boards. See how our manufacturing process comes to life.</p>
-                <button onclick="window.scrollTo({ top: 400, behavior: 'smooth' })">Explore Our Process ↓</button>
+    <!-- 1. HERO SECTION -->
+    <section id="hero">
+        <div class="container">
+            <h1>Signage Built for Presence, Not Just Visibility.</h1>
+            <p>We are a dedicated sign board manufacturer, specializing in custom acrylic, metal, and illuminated signage that perfectly reflects your brand's quality and ambition.</p>
+            <a href="#cta-footer" class="btn btn-primary">START YOUR PROJECT NOW</a>
+        </div>
+    </section>
+
+    <!-- 2. SERVICES SECTION -->
+    <section id="services">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 50px;">Our Manufacturing Specialties</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Custom Acrylic & PVC</h3>
+                    <p>Vibrant, durable, and lightweight signage perfect for storefronts and indoor displays. Fast turnaround guaranteed.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Metal & Brushed Finish</h3>
+                    <p>High-end, premium look using aluminum, stainless steel, and powder-coated metals for corporate and luxury brands.</p>
+                </div>
+                <div class="service-card">
+                    <h3>LED & Illuminated Signs</h3>
+                    <p>Dynamic, high-visibility signage designed for nighttime impact and energy efficiency, from channels to box signs.</p>
+                </div>
             </div>
         </div>
+    </section>
 
-        <!-- Section 2: The Process (Scrolls and Rotates Sign) -->
-        <div class="section">
-            <div>
-                <h1>From Design to Display</h1>
-                <p>Watch our signature sign model rotate, demonstrating the quality and precision of our cuts, etching, and finishing techniques.</p>
-                <button onclick="window.scrollTo({ top: 1800, behavior: 'smooth' })">See Portfolio →</button>
+    <!-- 3. PROCESS SECTION -->
+    <section id="process">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 50px;">Our Professional 5-Step Process</h2>
+            <div class="process-timeline">
+                <div class="step">
+                    <h3>1. Consultation</h3>
+                    <p>We discuss your goal, budget, and location to define the perfect solution.</p>
+                </div>
+                <div class="step">
+                    <h3>2. Design & Proof</h3>
+                    <p>3D mockups and precise material proofs are delivered for your final approval.</p>
+                </div>
+                <div class="step">
+                    <h3>3. Precision Manufacturing</h3>
+                    <p>Cutting, etching, and finishing done in our advanced, quality-controlled workshop.</p>
+                </div>
+                <div class="step">
+                    <h3>4. Quality Check</h3>
+                    <p>Every sign undergoes rigorous QA before packaging and dispatch.</p>
+                </div>
+                <div class="step">
+                    <h3>5. Installation & Delivery</h3>
+                    <p>On-time delivery and professional installation support at your site.</p>
+                </div>
             </div>
         </div>
+    </section>
 
-        <!-- Section 3: Portfolio/Contact -->
-        <div class="section" style="height: 50vh;">
-            <div>
-                <h1>Ready to Build Your Vision?</h1>
-                <p>Contact us today for a free quote on commercial, retail, or corporate signage solutions.</p>
-                <button>Request a Free Quote</button>
+    <!-- 4. PORTFOLIO SECTION -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 50px;">Client Success Portfolio</h2>
+            <div class="portfolio-grid">
+                <!-- REPLACE THESE IMAGE URLS with photos of your actual work -->
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/FF9900/1a1a2e?text=Retail+Signage" alt="Retail Sign Example">
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Retail Branding</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/004d99/f4f4f9?text=Corporate+Signage" alt="Corporate Sign Example">
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Corporate HQ</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/e08500/1a1a2e?text=Illuminated+Sign" alt="Illuminated Sign Example">
+                    <p style="font-size: 0.9rem; margin-top: 10px;">LED Illumination</p>
+                </div>
             </div>
+            <a href="#" class="btn btn-secondary" style="margin-top: 60px;">View Full Gallery</a>
         </div>
+    </section>
 
-    </div>
+    <!-- 5. FINAL CTA FOOTER -->
+    <section id="cta-footer">
+        <div class="container">
+            <h2>Ready to Elevate Your Brand Presence?</h2>
+            <p>Stop blending in. Start standing out with signage built to last and designed to impress.</p>
+            <a href="mailto:info@yourcompany.com" class="btn btn-primary">GET A FREE, NO-OBLIGATION QUOTE</a>
+        </div>
+    </section>
 
-    <!-- =============================================== -->
-    <!-- JAVASCRIPT LOGIC (THREE.JS & GSAP) -->
-    <!-- =============================================== -->
-    <script>
-        // --- GLOBAL VARIABLES ---
-        let scene, camera, renderer, signMesh;
-        
-        // --- INITIALIZATION FUNCTION ---
-        function initThree() {
-            const container = document.getElementById('three-container');
-            
-            // 1. Scene Setup
-            scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x111111); // Dark background
-            
-            // 2. Camera Setup
-            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(0, 1.5, 5); // Good starting viewpoint
-            
-            // 3. Renderer Setup
-            renderer = new THREE.WebGLRenderer({ antialias: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(window.devicePixelRatio);
-            container.appendChild(renderer.domElement);
+    <!-- Footer -->
+    <footer>
+        &copy; 2024 Precision Signage. All rights reserved. | Serving [Your Region].
+    </footer>
 
-            // 4. Lighting
-            const ambientLight = new THREE.AmbientLight(0x404040, 2); // Soft white light
-            scene.add(ambientLight);
-            const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5);
-            directionalLight.position.set(5, 5, 5); // Direction from top-right
-            scene.add(directionalLight);
-
-            // 5. Sign Model (Placeholder - REPLACE THIS with GLTF Loader)
-            const geometry = new THREE.BoxGeometry(1.5, 0.2, 0.2); // Sign dimensions (1.5m wide, 0.2m deep)
-            const material = new THREE.MeshStandardMaterial({ color: 0xFF6347, metalness: 0.8, roughness: 0.3 });
-            signMesh = new THREE.Mesh(geometry, material);
-            signMesh.position.set(0, 1.2, 0); // Position sign at eye level
-            scene.add(signMesh);
-
-            // 6. Event Listeners
-            window.addEventListener('resize', onWindowResize, false);
-        }
-
-        // --- ANIMATION LOOP ---
-        function animate() {
-            requestAnimationFrame(animate);
-            renderer.render(scene, camera);
-        }
-
-        // --- WINDOW RESIZE HANDLER ---
-        function onWindowResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-
-        // --- GSAP SCROLL TRIGGER SETUP ---
-        function setupScrollAnimation() {
-            // The animation timeline linked to the document scroll
-            gsap.to(signMesh.rotation, { 
-                y: Math.PI * 2, // Full 360 degree rotation
-                x: Math.PI / 4, // Slight tilt
-                ease: "none", 
-                scrollTrigger: {
-                    trigger: "#content", // Start when the content section starts
-                    start: "top top",   // Start from the top of the viewport
-                    end: "bottom bottom", // End when the content section ends
-                    scrub: 1, // Smoothly link rotation to scroll
-                }
-            });
-        }
-
-        // --- START SEQUENCE ---
-        function startApp() {
-            initThree();
-            animate(); // Start the render loop
-            setupScrollAnimation(); // Start the scroll logic
-        }
-
-        // Initialize the application once the window is fully loaded
-        window.onload = startApp;
-
-    </script>
 </body>
 </html>
